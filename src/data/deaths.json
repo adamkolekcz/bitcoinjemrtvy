@@ -1,5 +1,38 @@
 [
   {
+    "date": "10/27/2026",
+    "bitcoinPrice": 80029.43,
+    "articleTitle": "Investor Who Called the AI Boom Predicts a Bitcoin Crash",
+    "publicationName": "Yahoo Finance",
+    "person": "Jason Calacanis",
+    "jobTitle": "Internet Entrepreneur, Investor",
+    "addedOn": "2026-10-28",
+    "slug": "2026-10-27-investor-who-called-the-ai-boom-predicts-a-bitcoin-crash",
+    "quote": "Why put your resources into a dead network that offers nothing beyond a store of value?"
+  },
+  {
+    "date": "10/24/2026",
+    "bitcoinPrice": 81102.31,
+    "articleTitle": "Bitcoin Will Get Hacked And Go To Zero",
+    "publicationName": "Twitter",
+    "person": "Chamath Palihapitiya",
+    "jobTitle": "Venture Capitalist",
+    "addedOn": "2026-10-28",
+    "slug": "2026-10-24-bitcoin-will-get-hacked-and-go-to-zero",
+    "quote": "If you believe that recursive self improvement is pointed towards cryptographic hacks, the most obvious thing to point it to would be Satoshi's wallet and to break SHA-256 and drain the wallet."
+  },
+  {
+    "date": "9/28/2026",
+    "bitcoinPrice": 84448.75,
+    "articleTitle": "Bitcoin's Days Are Numbered, And So Are Strategy's",
+    "publicationName": "Seeking Alpha",
+    "person": "Gene Chan",
+    "jobTitle": "Investor, CFA",
+    "addedOn": "2026-10-28",
+    "slug": "2026-09-28-bitcoins-days-are-numbered-and-so-are-strategys",
+    "quote": "Bitcoin also faces a future existential risk from quantum computing…"
+  },
+  {
     "date": "8/23/2026",
     "bitcoinPrice": 77081.02,
     "articleTitle": "AI Isn't Bullish For Bitcoin; It's A Threat To It",
@@ -31,6 +64,17 @@
     "addedOn": "2026-08-30",
     "slug": "2026-08-14-thats-bad-news-for-bitcoin-and-mstr-sell-both",
     "quote": "Despite selling Bitcoin and $MSTR to raise cash and buy back $STRC, STRC is still trading below $95. It looks like @Saylor is going to have to sell a lot more Bitcoin and discounted common stock to raise the price of…"
+  },
+  {
+    "date": "8/11/2026",
+    "bitcoinPrice": 63915.71,
+    "articleTitle": "Bitcoin Is Doomed",
+    "publicationName": "Twitter",
+    "person": "The Great Martis",
+    "jobTitle": "Trader",
+    "addedOn": "2026-10-28",
+    "slug": "2026-08-11-bitcoin-is-doomed",
+    "quote": "Bitcoin is doomed. … the entire sector would meet its end the old-fashioned way ... a slow, merciless death by a thousand cuts."
   },
   {
     "date": "6/16/2026",
