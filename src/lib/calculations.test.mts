@@ -269,3 +269,14 @@ test("headlineForTitle: jedinečný nadpis zůstane, opakovaný a shodný s náz
   assert.equal(headlineForTitle(b, all), "Smrt Bitcoinu (CNBC, 2017)");
   assert.equal(headlineForTitle(e, all), "Bitcoin je mrtvý (FT, 2019)");
 });
+
+test("headlineForTitle: dlouhý opakovaný nadpis se zkrátí před závorkou, rozlišení zůstane celé", () => {
+  const long = "Proč Bitcoin jako měna selže a co z toho plyne pro investory";
+  const a = { ...makeDeath("07/13/2011"), articleTitle: long, publicationName: "The Calculating Investor" };
+  const b = { ...makeDeath("08/01/2012"), articleTitle: long, publicationName: "Jiný zdroj" };
+  const out = headlineForTitle(a, [a, b]);
+  assert.ok(out.length <= 60, `délka ${out.length}`);
+  assert.ok(out.endsWith("(The Calculating Investor, 2011)"), out);
+  assert.equal(buildPageTitle(out), out);
+});
+

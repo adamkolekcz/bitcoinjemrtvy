@@ -371,7 +371,12 @@ export function headlineForTitle(death: DeathEvent, deaths: DeathEvent[]): strin
   const h = norm(own(death));
   const shared = h === "bitcoin je mrtvý" || deaths.filter((d) => norm(own(d)) === h).length > 1;
   if (!shared) return own(death).trim();
-  return `${own(death).trim()} (${death.publicationName}, ${parseDate(death.date).getFullYear()})`;
+  const ctx = ` (${death.publicationName}, ${parseDate(death.date).getFullYear()})`;
+  const text = own(death).trim();
+  if (text.length + ctx.length <= TITLE_MAX) return `${text}${ctx}`;
+  // Zkracujeme nadpis, ne rozlišení: jinak by zkrácení v buildPageTitle uřízlo rok a nechalo otevřenou závorku.
+  const cut = text.slice(0, TITLE_MAX - ctx.length - 1).replace(/\s+\S*$/, "").trimEnd();
+  return `${cut}…${ctx}`;
 }
 
 export function buildPageTitle(headline: string): string {
