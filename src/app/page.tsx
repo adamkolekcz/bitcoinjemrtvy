@@ -10,7 +10,7 @@ import { SITE_URL, buildSocialMeta } from "@/lib/metadata";
 
 export const revalidate = 3600; // ISR - revalidace každou hodinu
 
-const HOME_TITLE = "Bitcoin je mrtvý — Kolikrát byl Bitcoin prohlášen za mrtvý?";
+const HOME_TITLE = "Bitcoin je mrtvý – Kolikrát byl Bitcoin prohlášen za mrtvý?";
 const HOME_DESC =
   "Bitcoin byl více než 470× prohlášen za mrtvý, a přesto žije. Kolik byste vydělali, kdybyste při každém „úmrtí“ Bitcoin nakoupili?";
 

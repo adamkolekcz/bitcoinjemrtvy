@@ -91,10 +91,10 @@ const META_MIN = 110;
 export function buildDeathMetaDescription(death: DeathEvent): string {
   const date = formatCzechDate(death.date);
   const author = death.jobTitle ? `${death.person} (${death.jobTitle})` : death.person;
-  const base = `${author} prohlásil Bitcoin za mrtvý — ${death.publicationName}, ${date}.`;
+  const base = `${author} prohlásil Bitcoin za mrtvý (${death.publicationName}, ${date}).`;
   const quote = death.quote_cs ?? death.quote;
   let full = quote
-    ? `${base} „${quote.replace(/\s+/g, " ").trim()}"`
+    ? `${base} „${quote.replace(/\s+/g, " ").trim()}“`
     : `${base} ${META_CONTEXT}`;
   // Krátký citát → doplň kontextovou větu, ať description není příliš krátký.
   if (quote && full.length < META_MIN) {
@@ -359,8 +359,20 @@ export function prepareChartData(deaths: DeathEvent[]): ChartDataPoint[] {
 // Ahrefs hlásí „Title too long" nad ~60 znaků. H1 na stránce zůstává plný,
 // zkracujeme jen <title>: plný headline+suffix pokud se vejde, jinak samotný
 // headline, jinak zkrácení na hranici slova + elipsa.
-const TITLE_SUFFIX = " — Bitcoin je mrtvý";
+// Oddělovač je půlčtverčíková pomlčka s mezerami, jak ji píše čeština (ne dlouhá „—“).
+export const TITLE_SUFFIX = " – Bitcoin je mrtvý";
 const TITLE_MAX = 60;
+
+// Stejný nadpis má víc výroků (např. „Smrt Bitcoinu“ 2015 i 2017) a jeden zní jako název webu.
+// Takovým titulkům přidáme zdroj a rok, ať je každý <title> na webu jedinečný.
+export function headlineForTitle(death: DeathEvent, deaths: DeathEvent[]): string {
+  const norm = (t: string) => t.trim().toLowerCase();
+  const own = (d: DeathEvent) => d.articleTitle_cs ?? d.articleTitle;
+  const h = norm(own(death));
+  const shared = h === "bitcoin je mrtvý" || deaths.filter((d) => norm(own(d)) === h).length > 1;
+  if (!shared) return own(death).trim();
+  return `${own(death).trim()} (${death.publicationName}, ${parseDate(death.date).getFullYear()})`;
+}
 
 export function buildPageTitle(headline: string): string {
   const trimmed = headline.trim();

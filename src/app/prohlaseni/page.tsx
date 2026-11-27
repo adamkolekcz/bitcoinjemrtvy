@@ -10,9 +10,9 @@ export const revalidate = 3600; // ISR - revalidace každou hodinu
 
 const LISTING_URL = "https://www.bitcoinjemrtvy.cz/prohlaseni";
 const LISTING_DESC =
-  "Kompletní přehled všech více než 470 mediálních prohlášení o smrti Bitcoinu od roku 2010 až do současnosti — s citací, autorem a cenou BTC v den prohlášení.";
+  "Kompletní přehled všech více než 470 mediálních prohlášení o smrti Bitcoinu od roku 2010 až do současnosti, s citací, autorem a cenou BTC v den prohlášení.";
 
-const LISTING_TITLE = "Prohlášení o úmrtích Bitcoinu — Bitcoin je mrtvý";
+const LISTING_TITLE = "Prohlášení o úmrtích Bitcoinu – Bitcoin je mrtvý";
 
 export const metadata: Metadata = {
   title: LISTING_TITLE,

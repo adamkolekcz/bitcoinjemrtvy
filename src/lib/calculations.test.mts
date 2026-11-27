@@ -9,6 +9,7 @@ import {
   scaleInvestmentResult,
   scaleCashResult,
   buildPageTitle,
+  headlineForTitle,
   buildDeathMetaDescription,
   type DeathEvent,
 } from "./calculations.ts";
@@ -211,7 +212,7 @@ test("zlomek: 20 % = pětinu, 50 % = polovinu", () => {
 test("buildPageTitle: krátký headline dostane suffix", () => {
   assert.equal(
     buildPageTitle("RIP decentralizace"),
-    "RIP decentralizace — Bitcoin je mrtvý",
+    "RIP decentralizace – Bitcoin je mrtvý",
   );
 });
 
@@ -253,4 +254,18 @@ test("meta description: dlouhý citát se NEdoplňuje dvakrát", () => {
   const out = buildDeathMetaDescription(d);
   const occurrences = out.split("Podívejte se, jak si Bitcoin vedl").length - 1;
   assert.equal(occurrences, 0);
+});
+
+// ── headlineForTitle (jedinečné titulky) ─────────────────────────────────────
+test("headlineForTitle: jedinečný nadpis zůstane, opakovaný a shodný s názvem webu dostane zdroj a rok", () => {
+  const d = (date: string, articleTitle: string, publicationName: string): DeathEvent => ({ ...makeDeath(date), articleTitle, publicationName });
+  const a = d("05/20/2015", "Smrt Bitcoinu", "Forbes");
+  const b = d("05/05/2017", "Smrt Bitcoinu", "CNBC");
+  const c = d("01/01/2018", "Jiný nadpis", "WSJ");
+  const e = d("02/01/2019", "Bitcoin je mrtvý", "FT");
+  const all = [a, b, c, e];
+  assert.equal(headlineForTitle(c, all), "Jiný nadpis");
+  assert.equal(headlineForTitle(a, all), "Smrt Bitcoinu (Forbes, 2015)");
+  assert.equal(headlineForTitle(b, all), "Smrt Bitcoinu (CNBC, 2017)");
+  assert.equal(headlineForTitle(e, all), "Bitcoin je mrtvý (FT, 2019)");
 });

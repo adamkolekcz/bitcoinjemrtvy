@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PartnerCards } from "@/components/PartnerCards";
 import { getDeathsData, getBtcCoinGeckoData } from "@/lib/deaths-data";
-import { formatCzechDate, generateDeathSlug, parseDate, buildDeathMetaDescription, buildPageTitle } from "@/lib/calculations";
+import { formatCzechDate, generateDeathSlug, parseDate, buildDeathMetaDescription, buildPageTitle, headlineForTitle, TITLE_SUFFIX } from "@/lib/calculations";
 import type { DeathEvent } from "@/lib/calculations";
 import { SITE_NAME, SITE_URL, WEBSITE_ID, buildSocialMeta, serializeJsonLd } from "@/lib/metadata";
 
@@ -58,10 +58,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const url = `${SITE_URL}/prohlaseni/${slug}`;
   const description = buildDeathMetaDescription(death);
 
-  const fullTitle = `${death.articleTitle_cs ?? death.articleTitle} — Bitcoin je mrtvý`;
+  const headline = headlineForTitle(death, deaths);
+  const fullTitle = `${headline}${TITLE_SUFFIX}`;
 
   return {
-    title: buildPageTitle(death.articleTitle_cs ?? death.articleTitle),
+    title: buildPageTitle(headline),
     description,
     alternates: {
       canonical: url,

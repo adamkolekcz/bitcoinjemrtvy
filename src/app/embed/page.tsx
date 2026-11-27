@@ -10,10 +10,10 @@ const EMBED_DESC =
   "Vložte si na web živé počítadlo a statistiku, kolikrát byl Bitcoin prohlášen za mrtvý. Stačí zkopírovat HTML kód.";
 
 export const metadata: Metadata = {
-  title: "Vložte si widget na svůj web — Bitcoin je mrtvý",
+  title: "Vložte si widget na svůj web – Bitcoin je mrtvý",
   description: EMBED_DESC,
   alternates: { canonical: EMBED_URL },
-  ...buildSocialMeta({ title: "Vložte si widget na svůj web — Bitcoin je mrtvý", description: EMBED_DESC, url: EMBED_URL }),
+  ...buildSocialMeta({ title: "Vložte si widget na svůj web – Bitcoin je mrtvý", description: EMBED_DESC, url: EMBED_URL }),
 };
 
 const SECTIONS: { key: EmbedWidgetKey; title: string; description: string }[] = [
