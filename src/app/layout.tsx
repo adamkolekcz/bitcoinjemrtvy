@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
-  authors: [{ name: "Adam Kolek", url: "https://adamkolek.com/" }],
+  authors: [{ name: AUTHOR_NODE.name, url: AUTHOR_NODE.url }],
   keywords: ["bitcoin", "bitcoin je mrtvý", "bitcoin deaths", "bitcoin obituary", "kryptoměny"],
   verification: {
     other: { "seznam-wmt": "W9RWO4OeCBgNuUwvTSkE6jOLGCSpAmOA" },
