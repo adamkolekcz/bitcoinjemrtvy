@@ -51,3 +51,21 @@ export function buildSocialMeta({
     },
   };
 }
+
+// Autor je tatáž entita jako na adamkolek.com: sdílené @id, plný uzel žije tam. Tady jen kotva se jménem,
+// webem a stejným sameAs ve stejném pořadí jako PERSON_PROFILES v adamkolek/src/lib/jsonld.ts (při změně upravit i tam).
+export const AUTHOR_ID = "https://adamkolek.com/#person";
+export const AUTHOR_NODE = {
+  "@type": "Person",
+  "@id": AUTHOR_ID,
+  "name": "Adam Kolek",
+  "url": "https://adamkolek.com/",
+  "sameAs": [
+    "https://partneri.shoptet.cz/profesionalove/kolek-adam/",
+    "https://digispot.cz/freelanceri/adam-kolek",
+    "https://navolnenoze.cz/prezentace/adam-kolek/",
+    "https://www.linkedin.com/in/adamkolek/",
+    "https://github.com/adamkolekcz",
+  ],
+} as const;
+export const WEBSITE_ID = `${SITE_URL}/#website`;

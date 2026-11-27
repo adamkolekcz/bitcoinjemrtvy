@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL, serializeJsonLd } from "@/lib/metadata";
+import { AUTHOR_ID, AUTHOR_NODE, SITE_NAME, SITE_URL, WEBSITE_ID, serializeJsonLd } from "@/lib/metadata";
 import { AnalyticsLazy } from "@/components/AnalyticsLazy";
 import "./globals.css";
 
@@ -8,6 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
+  authors: [{ name: "Adam Kolek", url: "https://adamkolek.com/" }],
   keywords: ["bitcoin", "bitcoin je mrtvý", "bitcoin deaths", "bitcoin obituary", "kryptoměny"],
   verification: {
     other: { "seznam-wmt": "W9RWO4OeCBgNuUwvTSkE6jOLGCSpAmOA" },
@@ -30,11 +31,18 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd({
               "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": SITE_NAME,
-              "url": SITE_URL,
-              "inLanguage": "cs",
-              "description": "Kolikrát byl Bitcoin prohlášen za mrtvý? Kompletní přehled všech nekrologů od roku 2010.",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": WEBSITE_ID,
+                  "name": SITE_NAME,
+                  "url": SITE_URL,
+                  "inLanguage": "cs",
+                  "description": "Kolikrát byl Bitcoin prohlášen za mrtvý? Kompletní přehled všech nekrologů od roku 2010.",
+                  "creator": { "@id": AUTHOR_ID },
+                },
+                AUTHOR_NODE,
+              ],
             }),
           }}
         />

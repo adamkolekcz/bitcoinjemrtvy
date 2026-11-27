@@ -7,7 +7,7 @@ import { PartnerCards } from "@/components/PartnerCards";
 import { getDeathsData, getBtcCoinGeckoData } from "@/lib/deaths-data";
 import { formatCzechDate, generateDeathSlug, parseDate, buildDeathMetaDescription, buildPageTitle } from "@/lib/calculations";
 import type { DeathEvent } from "@/lib/calculations";
-import { SITE_NAME, SITE_URL, buildSocialMeta, serializeJsonLd } from "@/lib/metadata";
+import { SITE_NAME, SITE_URL, WEBSITE_ID, buildSocialMeta, serializeJsonLd } from "@/lib/metadata";
 
 export const revalidate = 86400; // ISR - revalidace jednou za 24 hodin (historická data se mění zřídka)
 
@@ -102,7 +102,7 @@ export default async function DeathDetailPage({ params }: PageProps) {
     "name": death.articleTitle_cs ?? death.articleTitle,
     "url": url,
     "inLanguage": "cs",
-    "isPartOf": { "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL },
+    "isPartOf": { "@type": "WebSite", "@id": WEBSITE_ID, "name": SITE_NAME, "url": SITE_URL },
     "citation": {
       "@type": "NewsArticle",
       "headline": death.articleTitle,
